@@ -1,6 +1,6 @@
 {
   "name": "launch-ready",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Audits a website or web app before it goes live, fixes what you approve, and gives a GO / NO-GO verdict with a launch plan",
   "author": { "name": "Ansh-Vortex", "url": "https://github.com/Ansh-Vortex" },
   "homepage": "https://github.com/Ansh-Vortex/launch-ready",

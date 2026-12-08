@@ -72,8 +72,9 @@ number the questions so the user can answer quickly.
 6. Where is it hosted, if not visible in the code?
 7. Which accounts do you control: domain registrar, DNS, hosting, database, payment provider,
    email provider? (so missing access is reported as a human action, not a failure)
-8. Which mode do you want: full audit (default), quick check (baseline only), incremental
-   (only what changed since the last run) or post-deploy (live site checks)?
+8. Which mode do you want: full audit (default), quick (every check that fits your project,
+   without the slow deep tests), incremental (only what changed since the last run) or
+   post-deploy (live site checks)?
 
 If the user cannot answer a question, continue: record the answer as unknown and mark the
 checks that depend on it NOT_TESTED with that reason. If the run is non-interactive (nobody
@@ -82,15 +83,30 @@ anything.
 
 ## Step 1.4: Decide which checks apply
 
-1. The baseline in SKILL.md always applies.
-2. Each detected feature adds its add-on profile from SKILL.md, and its sections in the phase
-   files apply (each section states "Applies when: ...").
-3. Read the stack packs in `references/stacks/` that match the detected stack.
-4. Everything that does not apply is NOT_APPLICABLE with a one-line reason, written once per
-   section in `project.md` (e.g. "076-078 payments: no payment code or provider found").
-5. Write the plan into `.launch-ready/progress.md` (see
-   `references/templates/progress.md`) and tell the user in 3-5 lines what you found and what
-   you will check, then continue to Phase 2 without waiting unless the user asked to review it.
+The project decides what is checked, in full and quick mode alike. Skip only what the project
+does not need at all; never skip a check because it is minor, slow to explain or unlikely to
+fail.
+
+1. The baseline in SKILL.md always applies. A baseline check can be NOT_APPLICABLE only when
+   its subject does not exist (e.g. 097.03 cookie consent on a site that sets no cookies and
+   loads no analytics or trackers).
+2. Each section in the phase files states "Applies when: ...". Decide every section now from
+   the profile. Each detected feature also adds its add-on profile from SKILL.md, which is
+   checked first within its phase.
+3. Write the absent things list into `project.md`: features and parts the project clearly
+   does not have, each with the evidence (e.g. "API keys: none; no third-party SDKs, env names
+   are only NEXT_PUBLIC_SITE_URL"). Each later phase uses this list to mark single checks
+   inside applicable sections NOT_APPLICABLE.
+4. Absent means you saw that it is not there. If you could not tell, it is unknown, not absent:
+   the checks apply, and if they cannot be done they are NOT_TESTED (001.15).
+5. Read the stack packs in `references/stacks/` that match the detected stack.
+6. Everything that does not apply is NOT_APPLICABLE with a one-line reason, written once per
+   section or per group of checks in `project.md` (e.g. "076-078 payments: no payment code or
+   provider found").
+7. Write the plan into `.launch-ready/progress.md` (see
+   `references/templates/progress.md`) and tell the user in 3-5 lines what the project is,
+   what will be checked, and what was left out as not relevant and why. Then continue to
+   Phase 2 without waiting unless the user asked to review it.
 
 ## Discovery and planning checks
 

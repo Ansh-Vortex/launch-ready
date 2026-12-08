@@ -32,10 +32,10 @@ What you need to do yourself: privacy policy (H-1), Stripe activation (H-2), bac
 | | Applicable | Checked | Pass | Fail | Fixed & verified | Not tested | Blocked | Accepted |
 |---|---|---|---|---|---|---|---|---|
 | Baseline | 38 | 25 | 6 | 19 | 0 | 13 | 0 | 0 |
-| All checks (quick mode) | 112 | 74 | 31 | 43 | 0 | 38 | 0 | 0 |
+| All checks (quick mode) | 431 | 352 | 300 | 52 | 0 | 79 | 0 | 0 |
 
 Not applicable: email/SMS, uploads, AI, multi-tenant, public API, site replacement (no such
-features found).
+features found), and single checks for things the site does not have, such as i18n and a PWA.
 
 ## Findings
 

@@ -46,7 +46,7 @@
   <text x="508" y="278" class="sans h" font-size="15">Coverage</text>
   <g class="sans" font-size="14">
     <text x="508" y="308" class="t">Baseline checks</text><text x="908" y="308" text-anchor="end" class="mono t">25 / 38 checked</text>
-    <text x="508" y="332" class="t">All applicable checks</text><text x="908" y="332" text-anchor="end" class="mono t">74 / 112 checked</text>
+    <text x="508" y="332" class="t">All applicable checks</text><text x="908" y="332" text-anchor="end" class="mono t">352 / 431 checked</text>
     <text x="508" y="356" class="m">Not tested: no staging URL yet, no dashboard access</text>
   </g>
   <line x1="508" y1="376" x2="908" y2="376" stroke="#30363d"/>

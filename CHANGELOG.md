@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 — 2026-12-08
+
+- Quick mode now runs every check that fits the project, the same set as full mode, instead
+  of only the baseline and add-on profiles. It is faster because it settles each check with
+  the quickest reliable evidence and leaves out slow extra work (load tests, the full
+  browser matrix, restore drills); checks that need that work are NOT_TESTED, never passed.
+- In every mode, single checks inside an applicable section are skipped only when the project
+  does not have their subject, with the evidence. Unknown is not absent.
+- Phase 1 records what the project does not have in a new "Not in this project" section of
+  `project.md`.
+
 ## 1.1.0 — 2026-12-08
 
 - Phase 6 has a visual review step: open the site in a browser tool, screenshot the main

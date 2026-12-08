@@ -17,7 +17,7 @@ fixes what you approve, and tells you plainly whether it is safe to go live.
 
 [![Validate](https://github.com/Ansh-Vortex/launch-ready/actions/workflows/validate.yml/badge.svg)](https://github.com/Ansh-Vortex/launch-ready/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.0-2ea44f.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.2.0-2ea44f.svg)](CHANGELOG.md)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-555.svg)](https://agentskills.io/specification)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757.svg)](#claude-code)
 
@@ -65,8 +65,9 @@ through every check in order: critical first, small things last.
   only what the code can't tell it: where your users are, your URLs, expected traffic, launch date.
 - **Checks in a fixed order.** Build, security, data, backend and integrations, every page and
   journey, performance, SEO and small details, hosting and HTTPS, legal, launch readiness.
-- **Only the checks that apply.** A 38-check baseline for every public site, plus profiles for
-  logins, payments, uploads, email, AI, APIs, multi-tenant SaaS and site migrations.
+- **Only the checks that apply.** It skips only what your project doesn't have, like API-key
+  checks on a site with no API. A 38-check baseline runs first, then profiles for logins,
+  payments, uploads, email, AI, APIs, multi-tenant SaaS and site migrations, then the rest.
 - **Knows your stack's traps.** Dedicated packs for Next.js, React/Vite, Supabase, Firebase,
   Vercel/Netlify, Node servers, Django and Laravel, plus the mistakes common in AI-written code.
 - **Tests the live site.** Give it a staging or production URL and it checks headers, HTTPS,
@@ -174,8 +175,8 @@ Continue the launch-ready audit.
 
 | Mode | Use it for | What runs |
 |---|---|---|
-| `full` (default) | The first audit before a launch | Every applicable check, all phases |
-| `quick` | Small sites or a fast pass | The baseline plus the profiles that match your features |
+| `full` (default) | The first audit before a launch | Every check that fits your project, tested as deeply as possible |
+| `quick` | A faster pass | The same checks as full, settled with the quickest reliable evidence; slow deep tests are listed as not tested |
 | `incremental` | Later releases | What changed since the last run, the baseline and earlier failures |
 | `post-deploy` | Right after going live | Live-site checks and smoke tests |
 
@@ -188,8 +189,9 @@ Continue the launch-ready audit.
 1. **Understand.** Reads the README, manifests, config, routes, schema and environment
    variable names (never their values), writes a project profile, and asks the intake
    questions in one message.
-2. **Choose.** Applies the baseline, the profiles for detected features, and the matching
-   stack packs. Everything else is marked not applicable, with a reason.
+2. **Choose.** Keeps every check that fits the project, in the same way for full and quick
+   mode. Only checks for things the project doesn't have are marked not applicable, with the
+   evidence. The baseline and the profiles for detected features go first.
 3. **Check.** Loads one phase at a time and gives every check a status with evidence:
    pass, fail, not applicable, not tested or blocked. Urgent problems, such as a live key in a
    public bundle, are reported immediately.

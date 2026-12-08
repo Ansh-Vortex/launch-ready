@@ -36,10 +36,24 @@ Ask which mode in the Phase 1 intake if the user did not say. Default: **full**.
 
 | Mode | What it runs |
 |---|---|
-| full | Phases 1-12, every applicable check, report, fixes after approval. |
-| quick | Phase 1, then only the baseline and the matching add-on profiles below, report, fixes after approval. |
+| full | Phase 1, then every check that applies to this project in Phases 2-12, verified as deeply as the environment allows, report, fixes after approval. |
+| quick | Phase 1 in full, then the same checks as full mode: every check that applies to this project. Faster because it settles each check with the quickest reliable evidence (see below), report, fixes after approval. |
 | incremental | Phase 1 (confirm `project.md`), then only checks affected by changes since the last run, plus the whole baseline and every previously failed check. |
 | post-deploy | `references/phases/post-deploy.md` and `references/live-url-checks.md` against the live URL. |
+
+Which checks run is decided by the project, not the mode. Full and quick mode skip only
+checks that do not fit the project: a section whose "Applies when" is false, or a check whose
+subject the project does not have (no API keys, no forms, no uploads). Everything that can
+improve the project is still checked, in both. That is why Phase 1 must understand the
+whole project first.
+
+Quick: do Phase 1 completely, with no shortcuts. Then check every applicable check in every
+phase, using the quickest evidence that can actually decide it: the code and config, the
+project's own build, lint, test and audit commands run once, a few requests to a known URL,
+and the visual review at 375 and 1280 px only. Skip only the slow extra work full mode adds:
+load and capacity tests, the full browser and device matrix, backup restore drills and
+repeated runs. If a check cannot be decided without that work, mark it NOT_TESTED with
+"needs full mode: <what>", never PASS, and list it in the report.
 
 Incremental: read the revision recorded in the last `progress.md`, list changed files with
 `git diff --name-only <revision>` plus uncommitted changes, and re-run the sections those
@@ -93,7 +107,10 @@ Also apply, when they match:
 For each phase:
 1. Do the baseline checks of that phase first, then the rest in the order listed.
 2. Give every check of every applicable section a status. Sections that do not apply get
-   NOT_APPLICABLE with one reason for the whole section.
+   NOT_APPLICABLE with one reason for the whole section. Inside an applicable section, a
+   check whose subject the project does not have is NOT_APPLICABLE too, with the evidence
+   (e.g. "no API routes and no third-party keys in env names"). Group such checks by reason.
+   Unknown is not absent: if you cannot tell whether the project has it, the check applies.
 3. Record findings as you go (format in `references/audit-protocol.md`).
 4. Update `.launch-ready/progress.md` at the end of the phase (not after every
    check), then tell the user in one or two lines: phase done, how many findings by severity.
@@ -143,8 +160,9 @@ These apply to every project, in every mode. Each ID points to its full text in 
 
 ## Add-on profiles
 
-Apply each profile whose feature was detected in Phase 1. In quick mode these plus the
-baseline are the whole audit; in full mode they are done first within their phases.
+Apply each profile whose feature was detected in Phase 1. In every mode they are done first
+within their phases, right after the baseline. They set the order, not the limit: the rest of
+each applicable section is checked after them.
 
 | Feature detected | Checks |
 |---|---|

@@ -24,8 +24,8 @@ Do it after the journeys work, so you are not polishing a broken page.
 3. **Choose pages.** The homepage, every page in the critical journeys, one page of each kind
    (list, detail, form, dashboard, checkout), the 404 page, and the empty, loading and error
    states you can reach. Use test accounts, never real user data.
-4. **Take screenshots** of each page at 375, 768, 1280 and 1920 px wide, full page. If the site
-   has light and dark themes, take both. Save them as
+4. **Take screenshots** of each page at 375, 768, 1280 and 1920 px wide (quick mode: 375 and
+   1280), full page. If the site has light and dark themes, take both. Save them as
    `.launch-ready/screenshots/{page}-{width}[-dark].png`.
 5. **Look at every screenshot** and note, with the page and width:
    - edges that do not line up, uneven spacing, text not on a shared baseline (045.01)

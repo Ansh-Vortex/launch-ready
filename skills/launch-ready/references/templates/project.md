@@ -86,9 +86,19 @@ Mark each yes/no; each "yes" switches on its add-on profile.
 
 -
 
+## Not in this project
+
+Things the project clearly does not have, seen in the code, not guessed. Each phase uses this
+list to skip single checks that do not fit. If you could not tell, put it under Unknowns
+instead.
+
+| Absent | Evidence |
+|---|---|
+| e.g. API keys or third-party SDKs | No SDKs in package.json; the only env name is NEXT_PUBLIC_SITE_URL |
+
 ## Not applicable (and why)
 
-| Sections | Reason |
+| Sections or checks | Reason |
 |---|---|
 | e.g. 076-078 | No payment code or provider found |
 
