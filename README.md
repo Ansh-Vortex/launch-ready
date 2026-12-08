@@ -19,7 +19,7 @@ fixes what you approve, and tells you plainly whether it is safe to go live.
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.3.1-2ea44f.svg)](CHANGELOG.md)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-555.svg)](https://agentskills.io/specification)
-[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757.svg)](#claude-code)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757.svg)](#claude-code-plugin)
 
 [Install](#install) · [Usage](#usage) · [How it works](#how-it-works) · [What it checks](#what-it-checks) · [Examples](#see-it-in-action) · [FAQ](#faq) · [Contributing](#contributing)
 
@@ -82,9 +82,42 @@ through every check in order: critical first, small things last.
 
 ## Install
 
-### Claude Code
+Two one-command options, plus manual steps if you don't use Node.js. Pick one per agent.
 
-Install it as a plugin, available in every project:
+### Any agent: npx skills
+
+Installs into Claude Code, Codex, Antigravity, Cursor and
+[many more agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) with
+Vercel's [`skills`](https://github.com/vercel-labs/skills) installer. Needs Node.js 22.20 or
+later.
+
+```bash
+npx skills add Ansh-Vortex/launch-ready
+```
+
+It asks which agents to install to. Add `-g` to make it available in every project instead of
+only the current one.
+
+<details>
+<summary>Choose agents, update, remove</summary>
+
+<br>
+
+```bash
+# install for specific agents, in every project, without prompts
+npx skills add Ansh-Vortex/launch-ready -g -a claude-code codex antigravity -y
+
+# update or remove later
+npx skills update launch-ready
+npx skills remove launch-ready
+```
+
+</details>
+
+### Claude Code plugin
+
+The best fit if you only use Claude Code: it installs as a plugin, available in every project,
+and `claude plugin update` keeps it current.
 
 ```bash
 claude plugin install launch-ready --marketplace Ansh-Vortex/launch-ready
@@ -111,7 +144,11 @@ Start a new session afterwards, or run `/reload-plugins`. If you copied launch-r
 
 </details>
 
-### Codex
+Use either the plugin or `npx skills` for Claude Code, not both, or the skill shows up twice.
+
+### Without Node.js
+
+#### Codex
 
 Ask Codex to install it from this repository:
 
@@ -133,7 +170,7 @@ For a single project, copy it into `.agents/skills/` inside that project instead
 
 </details>
 
-### Google Antigravity
+#### Google Antigravity
 
 ```bash
 git clone https://github.com/Ansh-Vortex/launch-ready
