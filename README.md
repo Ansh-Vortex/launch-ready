@@ -1,8 +1,13 @@
 <div align="center">
 
-<img src="examples/assets/banner.svg" alt="launch-ready: is your site ready to go live? Find out before your users do." width="100%">
-
 <br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="examples/assets/logo-dark.svg">
+  <img src="examples/assets/logo-light.svg" alt="launch-ready logo" width="88">
+</picture>
+
+<h1>launch-ready</h1>
 
 **A pre-launch audit that runs inside your coding agent.**<br>
 It reads your project, checks 750 things that should be right before you deploy,<br>

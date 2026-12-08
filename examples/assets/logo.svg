@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 80 80" role="img" aria-labelledby="title">
-  <title id="title">launch-ready logo: an arrow rising from a launch pad</title>
-  <rect width="80" height="80" rx="18" fill="#0d1117"/>
-  <g transform="translate(1.6 -1.6) scale(1.6)" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 27 L24 17 L34 27" stroke="#3fb950"/>
-    <path d="M14 35 H34" stroke="#e6edf3"/>
-  </g>
-</svg>

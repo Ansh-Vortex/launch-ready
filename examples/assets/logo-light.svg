@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="104" viewBox="10 13 28 26" role="img" aria-labelledby="title">
+  <title id="title">launch-ready</title>
+  <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 27 L24 17 L34 27" stroke="#1a7f37"/>
+    <path d="M14 35 H34" stroke="#1f2328"/>
+  </g>
+</svg>
