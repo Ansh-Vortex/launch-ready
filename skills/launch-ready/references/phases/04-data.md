@@ -7,6 +7,7 @@ How to work this phase:
 - "Backups are enabled" is not enough: ask whether a restore was ever tested. If not, 039.04 is FAIL or NOT_TESTED, never PASS.
 - Read migrations for destructive operations (drop, truncate, column removal, type changes) before the release.
 - Never run migrations, seeds or restore tests against production.
+- Review every data store (database, cache, search index, file storage, queue) as described at the end of the attack-surface review in Phase 3, and add each one to the attack-surface table.
 
 Record a status for every check of every applicable section in the progress file:
 PASS, FAIL, FIXED_VERIFIED, NOT_APPLICABLE (with reason), NOT_TESTED (with reason), BLOCKED or ACCEPTED_RISK.
@@ -45,6 +46,10 @@ Applies when: the project has a database.
 - [036.03] Review row-level security, tenant isolation, field protection, backup security and audit logging.
 - [036.04] Prevent unredacted production data in dev/staging; redact sensitive query parameters.
 - [036.05] Verify direct public exposure is absent or intentionally restricted by suitable controls.
+- [036.06] Database admin tools and data services (phpMyAdmin, Adminer, pgAdmin, Prisma Studio, Mongo Express, Redis, Elasticsearch/OpenSearch, MongoDB, Memcached) are not reachable from the internet without authentication, and none use default or empty passwords.
+- [036.07] The application connects with a role that is not the database owner or superuser and has only the rights it needs; production connections require TLS (no sslmode=disable or equivalent); connection strings live only in server-side secrets.
+- [036.08] Sensitive columns are protected: passwords hashed, issued tokens and API keys hashed, high-risk personal or payment fields encrypted or not stored at all. Dumps and backups are encrypted and never in public storage, the web root or the repository.
+- [036.09] Access rules are tested, not just read: query as each role (anonymous, user A, user B, admin) for select, insert, update and delete on every table with personal or business data, including views, functions and RPCs that can bypass row-level security (SECURITY DEFINER, service-role or admin SDK use).
 
 ## 037. Migrations and schema evolution
 

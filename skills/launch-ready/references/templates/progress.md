@@ -37,6 +37,15 @@ not here. Evidence: the command, file:line or URL, kept short.
 |---|---|---|---|
 | 119.01 | | | |
 
+## Attack surface
+
+One row per entry point and per data store (Phase 3 attack-surface review). Every one gets
+a row; nothing is skipped as "probably fine".
+
+| Entry point or store | Who can reach it | Data it touches | Inputs and where they go | Result |
+|---|---|---|---|---|
+| e.g. GET /api/bookings/[id] | anyone (no auth check) | bookings: names, phones, notes | id -> database query | FAIL: F-004 (018.01, 016.02) |
+
 ## Findings
 
 | ID | Checks | Severity | Confidence | Type | Location | Problem | Proposed fix | State |

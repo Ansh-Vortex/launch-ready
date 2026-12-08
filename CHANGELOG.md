@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.3.0 — 2026-12-09
+
+- Phase 3 starts with an attack-surface review: every entry point (pages, API routes, server
+  actions, webhooks, realtime channels, jobs, admin tools) is checked for who can reach it,
+  whose data it touches, where each input goes, what it returns, how it can be abused and
+  how it fails, and recorded in a new attack-surface table in `progress.md`. Every data
+  store gets the same review in Phase 4.
+- 11 new checks: password length and bcrypt truncation (017.13), seed accounts and
+  Host-header reset links (017.14), fail-closed permission checks (018.08), less common
+  injection (016.15), SSRF to private and cloud metadata addresses (016.16), CSRF and
+  cross-site WebSocket hijacking (016.17), excessive data exposure (016.18), exposed
+  database admin tools and data services (036.06), least-privilege TLS database
+  connections (036.07), protected sensitive columns and backups (036.08), and access
+  rules tested per role (036.09). 761 checks in total.
+- Phase 3 suggests the scanners already available and treats their output as leads.
+
 ## 1.2.0 — 2026-12-08
 
 - Quick mode now runs every check that fits the project, the same set as full mode, instead

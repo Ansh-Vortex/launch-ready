@@ -9,6 +9,40 @@ How to work this phase:
 - Read the stack pack for the detected stack (references/stacks/) — most real-world leaks are stack-specific (Supabase RLS, Firebase rules, NEXT_PUBLIC_/VITE_ variables).
 - If an exposed live secret is found, tell the user immediately (see SKILL.md, urgent findings).
 - Active testing (sending attack payloads) only against local or staging targets the user named.
+- Do the attack-surface review below before working through the sections, so every entry point is covered.
+- Use the scanners the project or your environment already has (for example gitleaks or trufflehog for secrets, semgrep or CodeQL for code, npm audit, pip-audit or osv-scanner for dependencies, OWASP ZAP baseline against staging). Do not install one without asking. Scanner output is a lead, not a verdict: confirm each hit in the code, and remember a clean scan proves nothing on its own (026.06).
+
+## Attack-surface review
+
+Go through every entry point one by one. Take the list from the route inventory in Phase 1
+(001.11, 015.01): pages, API routes, server actions, GraphQL resolvers, webhooks, WebSocket
+or realtime channels, background jobs fed by user data, file and image URLs, and admin or
+internal tools. Then answer these for each one:
+
+1. **Who can reach it**, and where on the server that is enforced (018.01, 018.08). "Only
+   the UI hides it" is a finding.
+2. **Whose data it touches.** For every ID in the path, query or body: is ownership or the
+   tenant checked on the server (016.02, 018.02, 018.04)? Try the same call with another
+   user's ID when you can test locally.
+3. **Where each input goes.** Follow path, query, body, headers, cookies and files to the
+   dangerous sinks: database query (016.01, 016.15), HTML or template (016.01, 016.03),
+   shell or eval (016.03), file path (016.04), outgoing URL fetch (016.16), redirect
+   (016.01), email header or log line (016.15). Check validation and size limits (022.01,
+   022.05).
+4. **What it returns.** Only the fields this caller may see (016.18), and no stack traces
+   (021.08).
+5. **How it can be abused.** Rate limits and cost (023.01, 016.10), replay and double
+   submits (016.08), CSRF for cookie-authenticated changes (016.17), business rules such as
+   price or quantity from the client (029.01).
+6. **What happens when it fails.** Errors deny access and do not leak data (018.08).
+
+Record one row per entry point in the attack-surface table in `progress.md`. Every entry
+point gets a row; report how many there were. A finding names the entry point and the
+question that failed.
+
+Do the same for every data store in Phase 4 (database, cache, search index, file storage,
+queue): who can connect, from where, with which role, whether it is encrypted, and whether
+its access rules were tested per role (036.01-036.09, 040.01-040.07, 042.05).
 
 Record a status for every check of every applicable section in the progress file:
 PASS, FAIL, FIXED_VERIFIED, NOT_APPLICABLE (with reason), NOT_TESTED (with reason), BLOCKED or ACCEPTED_RISK.
@@ -52,6 +86,8 @@ Applies when: the project has user accounts or any login.
 - [017.10] OAuth/OIDC: state, nonce, PKCE, strict redirect URI, issuer/audience/signature validation as applicable.
 - [017.11] JWT: allowed algorithms, signing keys, expiration, issuer, audience and refresh-token handling.
 - [017.12] Prevent token leakage/replay; verify revocation and key rotation behavior.
+- [017.13] Password length: allow at least 64 characters, cap input length before hashing (e.g. 1,024 bytes) so huge passwords cannot exhaust the server, and handle bcrypt's 72-byte limit (reject longer input or pre-hash safely) so long passwords are not silently truncated. No composition rules or forced periodic rotation (NIST SP 800-63B).
+- [017.14] No seed, demo or test accounts, default passwords, master passwords or debug login routes in production. Password reset and verification links are built from a configured site URL, never from the request Host header.
 
 ## 018. Authorization and multi-tenancy
 
@@ -64,6 +100,7 @@ Applies when: the project has user accounts, roles, admin areas or tenants.
 - [018.05] Validate horizontal/vertical privilege boundaries using authorized multiple-role test accounts.
 - [018.06] Review database-level access and row-level security where applicable.
 - [018.07] Verify revocation, role changes, deleted accounts and session expiry; never rely on hidden UI controls.
+- [018.08] Fail closed: an error, timeout, missing record or unexpected value in an authentication or permission check denies access. No catch blocks, default branches or feature flags that allow by default.
 
 ## 022. Input validation and output encoding
 
@@ -94,6 +131,10 @@ Applies when: always.
 - [016.12] Security misconfigurations, exposed debug/admin interfaces and supply-chain risks.
 - [016.13] Review GraphQL introspection exposure, batching/depth/complexity limits and resolver authorization if used.
 - [016.14] Review framework-specific hazards such as unsafe server actions, rendering boundaries and middleware bypass.
+- [016.15] Less common injection: CSV/formula injection in exports, email header and SMTP injection, log injection, HTTP header injection from user data, and raw-query ORM APIs (e.g. $queryRawUnsafe, .raw(), extra(), string-built queries in stored procedures) reached by user input.
+- [016.16] SSRF: every server-side fetch of a user-supplied URL (webhooks, link previews, image or file import, PDF or screenshot rendering) blocks private, loopback, link-local and cloud metadata addresses (169.254.169.254, fd00:ec2::254), checks again after redirects and DNS resolution, and allows only expected schemes and ports.
+- [016.17] CSRF and cross-site requests: no state-changing GET requests; cookie-authenticated mutations use CSRF tokens, Origin checks or equivalent beyond SameSite alone; login CSRF considered; JSON endpoints reject cross-site simple requests (text/plain, form encodings); WebSocket connections check Origin (cross-site WebSocket hijacking).
+- [016.18] Excessive data exposure: API responses, server-rendered page data (page props, hydration payloads such as __NEXT_DATA__, GraphQL) and error messages never include password hashes, tokens, secrets, internal flags or other users' fields. Queries select only the columns the caller may see.
 
 ## 021. HTTP/browser security
 
