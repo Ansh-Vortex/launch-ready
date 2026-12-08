@@ -17,7 +17,7 @@ fixes what you approve, and tells you plainly whether it is safe to go live.
 
 [![Validate](https://github.com/Ansh-Vortex/launch-ready/actions/workflows/validate.yml/badge.svg)](https://github.com/Ansh-Vortex/launch-ready/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-2ea44f.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-2ea44f.svg)](CHANGELOG.md)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-555.svg)](https://agentskills.io/specification)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757.svg)](#claude-code)
 
@@ -271,6 +271,7 @@ The skill writes everything to a `.launch-ready/` folder in your project:
 | `progress.md` | Status of every check, so any session can resume. |
 | `report.md` | The full report and verdict. It lists weaknesses, so keep it out of public repos. |
 | `launch-plan.md` | Deploy steps, watch period, rollback plan and contacts. |
+| `screenshots/` | Page screenshots from the visual review, used as evidence. Keep them out of any repo. |
 | `history/` | Earlier runs. |
 
 ## What it will never do

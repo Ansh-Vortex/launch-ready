@@ -8,6 +8,55 @@ How to work this phase:
 - Check each visible button and form leads to a real action (see references/ai-code-pitfalls.md for fake handlers).
 - Responsive: check at least 375, 768, 1280 and 1920 px widths when a browser is available.
 - Accessibility: run axe or equivalent if available; keyboard-test the main journey. Automated scans never prove WCAG conformance.
+- Design and visual polish: follow the visual review below. Reading code alone cannot prove a page looks right.
+
+## Visual review with screenshots
+
+Used for 044 (design system), 045 (visual polish), 046 (responsive) and 048 (micro-interactions).
+Do it after the journeys work, so you are not polishing a broken page.
+
+1. **Get a browser.** Use any browser tool you have: a built-in browser, a Playwright or Chrome
+   DevTools MCP server, or Playwright if the project already has it. Do not install a browser or a
+   new dependency without asking (references/fixing.md).
+2. **Open the site.** Run it locally with the project's own dev or start script, or use the
+   staging URL from `project.md`. Prefer staging or local over production, and never submit
+   forms or make payments on production.
+3. **Choose pages.** The homepage, every page in the critical journeys, one page of each kind
+   (list, detail, form, dashboard, checkout), the 404 page, and the empty, loading and error
+   states you can reach. Use test accounts, never real user data.
+4. **Take screenshots** of each page at 375, 768, 1280 and 1920 px wide, full page. If the site
+   has light and dark themes, take both. Save them as
+   `.launch-ready/screenshots/{page}-{width}[-dark].png`.
+5. **Look at every screenshot** and note, with the page and width:
+   - edges that do not line up, uneven spacing, text not on a shared baseline (045.01)
+   - overlapping or cut-off elements, text spilling out of buttons or cards (045.02)
+   - stretched, blurry, broken or missing images; icons out of line (045.03)
+   - leftover placeholder text, lorem ipsum, stock or framework default images (045.05)
+   - fonts, colors, buttons, corners and shadows that differ between pages (044.01-044.03)
+   - menus, tables, forms and long text that break on small screens (046.02, 046.04)
+6. **Check what screenshots miss.** At each width, run in the page:
+
+   ```js
+   // sideways scrolling: true means something is wider than the screen
+   document.documentElement.scrollWidth > window.innerWidth
+   // content jumping while the page loads: reload, run this, wait 5 s, then read window.__cls (target <= 0.1)
+   new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__cls = (window.__cls || 0) + e.value })).observe({ type: 'layout-shift', buffered: true })
+   ```
+
+   Open every menu, dropdown, tooltip and modal near the screen edges (045.04). Hover, focus and
+   click the main buttons (048.01). Reload with dark mode set and watch for a flash of the wrong
+   theme (045.06). Turn on reduced motion and check animations calm down (048.04).
+7. **Record evidence.** Each visual finding names the screenshot that shows it. A design check is
+   PASS only if you looked at the screenshots for it; never pass one from code alone.
+
+If no browser is available, still review the code for signs of trouble: fixed widths and heights
+on elements that hold text, images without width and height, hardcoded z-index values, missing
+overflow handling, and styles that bypass the project's design tokens. Report what you find,
+then mark the checks that need eyes NOT_TESTED ("no browser tool; needs a visual review") and
+list in the report the pages and widths the user should look at themselves.
+
+Screenshots can show personal data. Keep them inside `.launch-ready/` and out of any public
+repository (007.05).
 
 Record a status for every check of every applicable section in the progress file:
 PASS, FAIL, FIXED_VERIFIED, NOT_APPLICABLE (with reason), NOT_TESTED (with reason), BLOCKED or ACCEPTED_RISK.

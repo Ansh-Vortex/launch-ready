@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 — 2026-12-08
+
+- Phase 6 has a visual review step: open the site in a browser tool, screenshot the main
+  pages at 375, 768, 1280 and 1920 px (and in dark mode), and check alignment, spacing,
+  overlap, broken images, popups, sideways scrolling, layout shift and theme flashes.
+  Design checks pass only after the screenshots were looked at; without a browser they are
+  marked NOT_TESTED with the pages and widths for the user to check.
+- Screenshots are saved in `.launch-ready/screenshots/`.
+
 ## 1.0.0 — 2026-12-08
 
 First version.

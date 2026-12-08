@@ -189,4 +189,5 @@ All inside `.launch-ready/`:
 | `progress.md` | Status of every check, findings, current phase. Lets any session resume. | `references/templates/progress.md` |
 | `report.md` | The audit report and verdict. | `references/templates/report.md` |
 | `launch-plan.md` | Deploy, watch and rollback plan for this project. | `references/templates/launch-plan.md` |
+| `screenshots/` | Page screenshots from the visual review in Phase 6, cited as evidence. Never commit them. | |
 | `history/` | Earlier runs. | |
