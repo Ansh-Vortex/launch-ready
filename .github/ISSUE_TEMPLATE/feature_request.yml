@@ -1,0 +1,22 @@
+name: Suggest a check or improvement
+description: A new check, a stack pack, or a change to how the skill works.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Suggestion
+      description: What should be checked or changed, and why it matters before a launch.
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Where it belongs
+      description: The phase or section, if you know it.
+      placeholder: Phase 3, section 021
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Official documentation or another reference for the check, if there is one.

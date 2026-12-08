@@ -368,7 +368,8 @@ with the next free ID. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```text
 launch-ready/
-├── .claude-plugin/          Claude Code plugin and marketplace
+├── .claude-plugin/          Claude Code plugin, marketplace and icon
+├── .github/                 CI, issue and pull request templates, Dependabot
 ├── skills/launch-ready/
 │   ├── SKILL.md             workflow, rules, modes, baseline, profiles, routing
 │   └── references/
@@ -393,6 +394,9 @@ New checks, stack packs and reports of misses or false alarms are welcome.
 3. If you changed behavior, run the skill on
    [`test/fixtures/planted-problems`](test/fixtures/planted-problems/) and compare with its
    answer key.
+
+Please follow the [code of conduct](CODE_OF_CONDUCT.md), and report security problems
+privately as described in [SECURITY.md](SECURITY.md).
 
 ## Citation
 

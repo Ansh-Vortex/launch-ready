@@ -1,0 +1,29 @@
+name: Missed problem or false alarm
+description: The audit missed a real problem, or reported something that is fine.
+labels: [bug]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong
+      options: [It missed a real problem, It reported a problem that is not real, Wrong severity]
+    validations:
+      required: true
+  - type: input
+    id: check
+    attributes:
+      label: Check ID
+      description: The ID in brackets from the report, if there is one.
+      placeholder: "[019.04]"
+  - type: input
+    id: stack
+    attributes:
+      label: Stack
+      placeholder: Next.js, Supabase, Vercel
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What the problem is (or why it is fine), and where it appears. Do not paste secrets or private code.
+    validations:
+      required: true

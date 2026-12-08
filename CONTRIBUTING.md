@@ -63,9 +63,15 @@ python test/validate_skill.py
 ```
 
 It checks the `SKILL.md` frontmatter, that every referenced file and check ID exists, that
-IDs are unique and numbered without gaps, that the plugin files match the skill, and that
-bash snippets parse. The same check runs on every pull request.
+IDs are unique and numbered without gaps, that the plugin files match the skill, that every
+link and heading anchor in the docs resolves, that JSON files parse, and that bash snippets
+parse. The same check runs on every pull request.
 
 If you changed how the skill behaves, run it on `test/fixtures/planted-problems` with your
 agent (see [test/README.md](test/README.md)) and say in the pull request what it found and
 missed.
+
+## Conduct and security
+
+Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). Report security
+problems privately as described in [SECURITY.md](SECURITY.md), not in a public issue.

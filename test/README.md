@@ -13,6 +13,8 @@ Python 3, no packages needed. It checks:
 - Every check ID mentioned anywhere (skill, README, examples, fixtures) exists.
 - `.claude-plugin/plugin.json` and `marketplace.json` are valid and match the skill name,
   and `CHANGELOG.md` has an entry for the plugin version.
+- Every relative link, image and heading anchor in the docs resolves.
+- Every JSON file parses.
 - Every bash snippet parses.
 
 It runs on every push and pull request through `.github/workflows/validate.yml`.

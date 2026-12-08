@@ -12,6 +12,6 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Validate SKILL.md, links, check IDs and shell snippets
+      - uses: actions/checkout@v7
+      - name: Validate SKILL.md, links, check IDs, JSON and shell snippets
         run: python3 test/validate_skill.py

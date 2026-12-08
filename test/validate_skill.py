@@ -116,7 +116,50 @@ try:
 except (OSError, ValueError) as exc:
     error(f".claude-plugin: {exc}")
 
-# 6. Shell snippets parse
+# 6. Relative links, images and #anchors in markdown resolve
+def strip_code(text):
+    return re.sub(r"`[^`\n]*`", "", re.sub(r"```.*?```", "", text, flags=re.S))
+
+
+def slug(heading):
+    heading = re.sub(r"<[^>]+>", "", heading).strip().lower()
+    return re.sub(r"[^\w\- ]", "", heading).replace(" ", "-")
+
+
+def anchors(path):
+    found, seen = set(), Counter()
+    text = strip_code(read(path))
+    for h in re.findall(r"^#{1,6}\s+(.+?)\s*#*\s*$", text, re.M) + re.findall(r"<h[1-6][^>]*>(.*?)</h[1-6]>", text):
+        s = slug(h)
+        found.add(s if not seen[s] else f"{s}-{seen[s]}")
+        seen[s] += 1
+    return found
+
+
+for f in md_files:
+    text = strip_code(read(f))
+    links = re.findall(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", text)
+    links += re.findall(r'(?:src|href|srcset)="([^"]+)"', text)
+    for link in links:
+        if re.match(r"^[a-z][a-z0-9+.-]*:", link, re.I):
+            continue
+        path, _, frag = link.partition("#")
+        target = (f.parent / path).resolve() if path else f
+        if path and not target.exists():
+            error(f"{f.relative_to(ROOT)}: link to missing file {link}")
+        elif frag and target.suffix == ".md" and frag not in anchors(target):
+            error(f"{f.relative_to(ROOT)}: link to missing heading {link}")
+
+# 7. JSON files parse
+for f in sorted(ROOT.rglob("*.json")):
+    if ".git" in f.parts:
+        continue
+    try:
+        json.loads(read(f))
+    except ValueError as exc:
+        error(f"{f.relative_to(ROOT)}: invalid JSON: {exc}")
+
+# 8. Shell snippets parse
 bash = shutil.which("bash")
 if bash:
     for f in md_files:
