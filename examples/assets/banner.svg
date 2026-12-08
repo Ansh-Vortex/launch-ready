@@ -8,11 +8,13 @@
   <rect width="960" height="260" rx="16" fill="#0d1117"/>
   <rect x="0.5" y="0.5" width="959" height="259" rx="15.5" fill="none" stroke="#30363d"/>
 
-  <!-- check mark in a rounded square -->
-  <rect x="56" y="58" width="64" height="64" rx="14" fill="#238636"/>
-  <path d="M73 91 l11 11 l21 -24" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- logo: liftoff, an arrow rising from a launch pad -->
+  <g transform="translate(36 38.4) scale(1.75)" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 27 L24 17 L34 27" stroke="#3fb950"/>
+    <path d="M14 35 H34" stroke="#e6edf3"/>
+  </g>
 
-  <text x="140" y="104" class="sans" font-size="48" font-weight="700" fill="#e6edf3">launch-ready</text>
+  <text x="122" y="104" class="sans" font-size="48" font-weight="700" fill="#e6edf3">launch-ready</text>
   <text x="56" y="164" class="sans" font-size="21" fill="#c9d1d9">Is your site ready to go live? Find out before your users do.</text>
 
   <!-- facts row -->
