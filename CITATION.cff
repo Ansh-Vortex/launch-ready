@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use or adapt launch-ready, please credit it like this."
 title: "launch-ready"
 type: software
-version: 1.3.0
+version: 1.3.1
 authors:
   - name: "Ansh-Vortex"
     website: "https://github.com/Ansh-Vortex"

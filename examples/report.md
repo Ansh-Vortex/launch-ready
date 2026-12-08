@@ -34,6 +34,10 @@ What you need to do yourself: privacy policy (H-1), Stripe activation (H-2), bac
 | Baseline | 38 | 25 | 6 | 19 | 0 | 13 | 0 | 0 |
 | All checks (quick mode) | 431 | 352 | 300 | 52 | 0 | 79 | 0 | 0 |
 
+Attack surface: 4 entry points and 2 data stores reviewed, 5 with findings (`GET /`,
+`/dashboard`, `GET /api/bookings/[id]`, `POST /api/checkout`, the `bookings` table). The
+full table is in `progress.md`.
+
 Not applicable: email/SMS, uploads, AI, multi-tenant, public API, site replacement (no such
 features found), and single checks for things the site does not have, such as i18n and a PWA.
 

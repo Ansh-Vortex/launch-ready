@@ -35,6 +35,9 @@ What you need to do yourself: <short list or "nothing">
 | Baseline | | | | | | | | |
 | All checks | | | | | | | | |
 
+Attack surface: <N> entry points and <N> data stores reviewed, <N> with findings. The full
+table is in `progress.md`.
+
 Not applicable: <sections and one-line reasons, or "see project.md">
 
 ## Findings

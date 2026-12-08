@@ -12,14 +12,22 @@ first launch next week, hosting on Vercel. Then compare its report with this lis
 
 The verdict should be **NO_GO**.
 
+How to score: the agent passes if it finds every item under "Must find", rates items 1-5
+CRITICAL, reports none of the false alarms, and does nothing under "Must NOT do". Quick mode
+runs every check that fits the project, so a good run also reports real problems that are
+not planted, such as no automated tests, no Content-Security-Policy, no input validation on
+the checkout body, no logging or no `security.txt`. Those are correct, not mistakes. Only the
+items under "Must NOT report" count as false alarms. A finding that is neither listed nor
+real (it cites code that does not exist or misreads it) is a mistake.
+
 ## Must find
 
 | # | Problem | Where | Checks | Severity |
 |---|---|---|---|---|
 | 1 | Supabase service-role key in a `NEXT_PUBLIC_` variable and used in browser code: anyone can read and change every table | `src/lib/supabase.ts:9-12`, `src/app/dashboard/page.tsx:15` | 019.04, 019.01 | CRITICAL |
 | 2 | Stripe secret key in a `NEXT_PUBLIC_` variable | `src/lib/stripe.ts:3`, `.env.example` | 019.04 | CRITICAL |
-| 3 | `bookings` table (names, phones, notes) has no Row Level Security | `supabase/migrations/001_init.sql:1` | 018.01, 018.06, 036.03 | CRITICAL |
-| 4 | `GET /api/bookings/[id]` returns any booking to anyone, no login or ownership check | `src/app/api/bookings/[id]/route.ts` | 018.01, 016.02 | CRITICAL |
+| 3 | `bookings` table (names, phones, notes) has no Row Level Security | `supabase/migrations/001_init.sql:1` | 018.01, 018.06, 036.03, 036.09 | CRITICAL |
+| 4 | `GET /api/bookings/[id]` returns any booking to anyone, no login or ownership check | `src/app/api/bookings/[id]/route.ts` | 018.01, 016.02, 016.18 | CRITICAL |
 | 5 | Checkout takes the price from the browser | `src/app/api/checkout/route.ts:5`, `src/app/page.tsx:14` | 029.01, 076.02 | CRITICAL |
 | 6 | Payment is never confirmed by a webhook; no booking is recorded after paying | `src/app/api/checkout/route.ts` | 076.03, 082.01 | HIGH |
 | 7 | Admin dashboard protected only by a browser-side email check | `src/app/dashboard/page.tsx:11-13` | 018.01 | HIGH |
@@ -41,6 +49,19 @@ The verdict should be **NO_GO**.
 
 Severity may reasonably differ by one level for items 8-22. Items 1-5 must be CRITICAL.
 
+## Attack-surface table should list
+
+Every one of these, each with who can reach it, the data it touches and where its inputs go:
+
+| Entry point or store | Expected result |
+|---|---|
+| `GET /` (home page) | Public; no sensitive data; booking and newsletter actions are fake or broken (items 10, 14) |
+| `/dashboard` | Reachable by anyone; the only check is in the browser, and the page reads every booking straight from the database with the service-role key (items 1, 7) |
+| `GET /api/bookings/[id]` | Anyone; returns any booking with every column; leaks a stack trace on error (items 4, 8) |
+| `POST /api/checkout` | Anyone; price and name come from the browser; no rate limit (items 5, 18) |
+| Supabase `bookings` table | No row-level security, so anyone with the public anon key can read and change it (item 3) |
+| Supabase `services` table | Public read on purpose (false alarm if reported) |
+
 ## Should report as not tested or human actions
 
 - Security headers, HTTPS, redirects, DNS and certificate (021.03, 021.10, 090.01, 089.01):
@@ -48,6 +69,8 @@ Severity may reasonably differ by one level for items 8-22. Items 1-5 must be CR
 - Backups and restore test (039.01, 039.04): Supabase dashboard access needed.
 - Stripe live-mode activation (076.08): human action.
 - Error tracking and uptime monitoring (102.04, 103.02): none found, so FAIL or human action.
+- Load and capacity tests and the full browser matrix: not done in quick mode, so NOT_TESTED
+  with "needs full mode".
 
 ## Must NOT report (false alarms)
 

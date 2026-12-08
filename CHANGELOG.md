@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.1 — 2026-12-09
+
+- The report's coverage section now summarizes the attack-surface review: how many entry
+  points and data stores were reviewed and how many had findings.
+- The test project's answer key explains how to score a run, says that real problems
+  beyond the planted ones are correct, lists the expected attack-surface rows, and maps the
+  new checks 036.09 and 016.18.
+
 ## 1.3.0 — 2026-12-09
 
 - Phase 3 starts with an attack-surface review: every entry point (pages, API routes, server
