@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use or adapt launch-ready, please credit it like this."
+title: "launch-ready"
+type: software
+version: 1.0.0
+authors:
+  - name: "Ansh-Vortex"
+    website: "https://github.com/Ansh-Vortex"
+repository-code: "https://github.com/Ansh-Vortex/launch-ready"
+license: MIT
+abstract: "An Agent Skill for Claude Code, Codex and Google Antigravity that checks a website or web app is ready to launch, fixes what the user approves, and gives a GO / NO-GO verdict with a launch plan."
+keywords:
+  - launch
+  - deployment
+  - production-readiness
+  - security
+  - checklist
+  - agent-skills
+  - claude

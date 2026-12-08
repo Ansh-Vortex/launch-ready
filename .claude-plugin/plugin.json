@@ -1,0 +1,10 @@
+{
+  "name": "launch-ready",
+  "version": "1.0.0",
+  "description": "Audits a website or web app before it goes live, fixes what you approve, and gives a GO / NO-GO verdict with a launch plan",
+  "author": { "name": "Ansh-Vortex", "url": "https://github.com/Ansh-Vortex" },
+  "homepage": "https://github.com/Ansh-Vortex/launch-ready",
+  "repository": "https://github.com/Ansh-Vortex/launch-ready",
+  "license": "MIT",
+  "keywords": ["launch", "deploy", "production", "audit", "security", "checklist", "skill"]
+}

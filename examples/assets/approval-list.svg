@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="560" viewBox="0 0 820 560" role="img" aria-labelledby="title desc">
+  <title id="title">Example: the approval list after an audit</title>
+  <desc id="desc">The agent reports a NO_GO verdict with 22 problems, lists the critical and high ones with check IDs and fixes, lists what only the user can do, and asks what to fix.</desc>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 14px; }
+    .t { fill: #c9d1d9; }
+    .m { fill: #8b949e; }
+    .w { fill: #e6edf3; font-weight: 600; }
+    .crit { fill: #f85149; font-weight: 700; }
+    .high { fill: #db6d28; font-weight: 700; }
+    .ok { fill: #3fb950; }
+    .id { fill: #79c0ff; }
+    .you { fill: #d29922; font-weight: 700; }
+  </style>
+  <rect width="820" height="560" rx="12" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="819" height="559" rx="11.5" fill="none" stroke="#30363d"/>
+  <path d="M0 12 a12 12 0 0 1 12 -12 h796 a12 12 0 0 1 12 12 v24 h-820 z" fill="#161b22"/>
+  <line x1="0" y1="36" x2="820" y2="36" stroke="#30363d"/>
+  <circle cx="22" cy="18" r="6" fill="#f85149"/>
+  <circle cx="42" cy="18" r="6" fill="#d29922"/>
+  <circle cx="62" cy="18" r="6" fill="#3fb950"/>
+  <text x="410" y="23" text-anchor="middle" class="mono m" font-size="13">bright-smile-dental — launch-ready</text>
+
+  <g class="mono">
+    <text x="24" y="68"><tspan class="ok">&gt;</tspan><tspan class="t"> Is this site ready to launch? Use quick mode.</tspan></text>
+
+    <text x="24" y="104" class="w">Audit finished. Verdict: <tspan class="crit">NO_GO</tspan><tspan class="t" font-weight="400"> — not safe to launch yet.</tspan></text>
+    <text x="24" y="126" class="t">22 problems: <tspan class="crit">5 critical</tspan> · <tspan class="high">7 high</tspan> · 7 medium · 3 low <tspan class="m" dx="24">report: .launch-ready/report.md</tspan></text>
+
+    <text x="24" y="162" class="crit">CRITICAL</text>
+    <text x="24" y="184" class="t"><tspan class="w">F-001</tspan> <tspan class="id">[019.04]</tspan> Supabase service-role key is exposed to the browser</text>
+    <text x="24" y="204" class="m" xml:space="preserve" style="white-space:pre">               src/lib/supabase.ts:9 → move admin reads to a server route; rotate the key</text>
+    <text x="24" y="226" class="t"><tspan class="w">F-002</tspan> <tspan class="id">[019.04]</tspan> Stripe secret key is in a public NEXT_PUBLIC_ variable</text>
+    <text x="24" y="248" class="t"><tspan class="w">F-003</tspan> <tspan class="id">[018.06]</tspan> bookings table (names, phones, notes) has no Row Level Security</text>
+    <text x="24" y="270" class="t"><tspan class="w">F-004</tspan> <tspan class="id">[018.01]</tspan> /api/bookings/[id] returns any booking to anyone</text>
+    <text x="24" y="292" class="t"><tspan class="w">F-005</tspan> <tspan class="id">[029.01]</tspan> Checkout trusts the price sent by the browser</text>
+    <text x="24" y="312" class="m" xml:space="preserve" style="white-space:pre">               src/app/api/checkout/route.ts:5 → look up the price on the server</text>
+
+    <text x="24" y="348" class="high">HIGH</text>
+    <text x="24" y="370" class="t"><tspan class="w">F-006</tspan> <tspan class="id">[076.03]</tspan> Payments are never confirmed by a webhook, so paid bookings are lost</text>
+    <text x="24" y="392" class="t"><tspan class="w">F-008</tspan> <tspan class="id">[021.08]</tspan> API errors leak the error message and a stack trace</text>
+    <text x="24" y="414" class="t"><tspan class="w">F-010</tspan> <tspan class="id">[051.03]</tspan> The booking button is a div: keyboard users cannot book</text>
+    <text x="24" y="436" class="m">…and 4 more high, 10 medium and low in the report</text>
+
+    <text x="24" y="472" class="you">ONLY YOU CAN DO</text>
+    <text x="24" y="494" class="t">H-1 privacy policy · H-2 Stripe live mode · H-3 test a backup restore · H-4 monitoring</text>
+
+    <text x="24" y="530" class="w">Reply with what to fix: <tspan class="t" font-weight="400">"fix all", "fix critical and high", or "fix F-001, F-005".</tspan></text>
+  </g>
+</svg>

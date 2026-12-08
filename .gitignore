@@ -1,0 +1,14 @@
+# Output of running the skill on this repository
+.launch-ready/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python cache from the validation script
+__pycache__/

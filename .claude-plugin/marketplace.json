@@ -1,0 +1,12 @@
+{
+  "name": "launch-ready",
+  "description": "A skill that checks a website is ready to launch, then fixes what you approve",
+  "owner": { "name": "Ansh-Vortex", "url": "https://github.com/Ansh-Vortex" },
+  "plugins": [
+    {
+      "name": "launch-ready",
+      "source": "./",
+      "description": "Audits a website or web app before it goes live, fixes what you approve, and gives a GO / NO-GO verdict with a launch plan"
+    }
+  ]
+}

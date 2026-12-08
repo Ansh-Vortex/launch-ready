@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="512" viewBox="0 0 960 512" role="img" aria-labelledby="title desc">
+  <title id="title">Example: the summary at the top of the report</title>
+  <desc id="desc">Verdict NO_GO for the Bright Smile Dental test project, with a plain-language summary, problems by severity, coverage of checks, and actions only the owner can take.</desc>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .h { fill: #e6edf3; font-weight: 600; }
+    .t { fill: #c9d1d9; }
+    .m { fill: #8b949e; }
+    .card { fill: #161b22; stroke: #30363d; }
+  </style>
+  <rect width="960" height="512" rx="16" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="959" height="511" rx="15.5" fill="none" stroke="#30363d"/>
+
+  <!-- header -->
+  <text x="32" y="50" class="sans m" font-size="13">.launch-ready/report.md</text>
+  <text x="32" y="82" class="sans h" font-size="24">Launch readiness report: Bright Smile Dental</text>
+  <rect x="764" y="52" width="164" height="40" rx="8" fill="#3d1214" stroke="#f85149"/>
+  <text x="846" y="78" text-anchor="middle" class="mono" font-size="18" font-weight="700" fill="#f85149">NO_GO</text>
+
+  <!-- plain-language summary -->
+  <rect class="card" x="32" y="112" width="896" height="116" rx="10"/>
+  <text x="52" y="140" class="sans h" font-size="15">Safe to launch? No.</text>
+  <text x="52" y="166" class="sans t" font-size="15">Right now anyone could read every patient's name, phone number and notes, change any booking,</text>
+  <text x="52" y="188" class="sans t" font-size="15">and pay whatever price they like. All five serious problems can be fixed in code. Paid bookings</text>
+  <text x="52" y="210" class="sans t" font-size="15">are also never saved, so the clinic would take money without recording the appointment.</text>
+
+  <!-- severity -->
+  <rect class="card" x="32" y="248" width="440" height="232" rx="10"/>
+  <text x="52" y="278" class="sans h" font-size="15">22 problems by severity</text>
+  <!-- stacked bar, 400px wide: 5/7/7/3 of 22 -->
+  <rect x="52" y="296" width="91" height="16" fill="#f85149"/>
+  <rect x="143" y="296" width="127" height="16" fill="#db6d28"/>
+  <rect x="270" y="296" width="127" height="16" fill="#d29922"/>
+  <rect x="397" y="296" width="55" height="16" fill="#6e7681"/>
+  <g class="sans" font-size="14">
+    <rect x="52" y="336" width="12" height="12" rx="2" fill="#f85149"/><text x="72" y="347" class="t">Critical</text><text x="452" y="347" text-anchor="end" class="h">5</text>
+    <rect x="52" y="364" width="12" height="12" rx="2" fill="#db6d28"/><text x="72" y="375" class="t">High</text><text x="452" y="375" text-anchor="end" class="h">7</text>
+    <rect x="52" y="392" width="12" height="12" rx="2" fill="#d29922"/><text x="72" y="403" class="t">Medium</text><text x="452" y="403" text-anchor="end" class="h">7</text>
+    <rect x="52" y="420" width="12" height="12" rx="2" fill="#6e7681"/><text x="72" y="431" class="t">Low</text><text x="452" y="431" text-anchor="end" class="h">3</text>
+    <text x="52" y="462" class="m" font-size="13">Blocking release: F-001 to F-005</text>
+  </g>
+
+  <!-- coverage and human actions -->
+  <rect class="card" x="488" y="248" width="440" height="232" rx="10"/>
+  <text x="508" y="278" class="sans h" font-size="15">Coverage</text>
+  <g class="sans" font-size="14">
+    <text x="508" y="308" class="t">Baseline checks</text><text x="908" y="308" text-anchor="end" class="mono t">25 / 38 checked</text>
+    <text x="508" y="332" class="t">All applicable checks</text><text x="908" y="332" text-anchor="end" class="mono t">74 / 112 checked</text>
+    <text x="508" y="356" class="m">Not tested: no staging URL yet, no dashboard access</text>
+  </g>
+  <line x1="508" y1="376" x2="908" y2="376" stroke="#30363d"/>
+  <text x="508" y="404" class="sans h" font-size="15">Only you can do</text>
+  <g class="sans t" font-size="14">
+    <text x="508" y="430">Privacy policy · Stripe live mode</text>
+    <text x="508" y="454">Backup restore test · Error and uptime monitoring</text>
+  </g>
+</svg>

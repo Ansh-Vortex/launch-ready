@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" role="img" aria-labelledby="title desc">
+  <title id="title">How launch-ready works</title>
+  <desc id="desc">Six steps: understand the project, choose the checks, check in 11 phases, report, fix after approval, re-check and give a verdict.</desc>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .box { fill: #161b22; stroke: #30363d; }
+    .num { fill: #8b949e; font-size: 12px; }
+    .ttl { fill: #e6edf3; font-size: 15px; font-weight: 600; }
+    .sub { fill: #8b949e; font-size: 12.5px; }
+    .arrow { stroke: #484f58; stroke-width: 2; fill: none; }
+  </style>
+  <rect width="960" height="250" rx="16" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="959" height="249" rx="15.5" fill="none" stroke="#30363d"/>
+
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#484f58"/>
+    </marker>
+  </defs>
+
+  <!-- six steps, 132 wide, gap 22 -->
+  <g class="sans">
+    <rect class="box" x="24" y="40" width="132" height="120" rx="10"/>
+    <text class="num mono" x="40" y="66">01</text>
+    <text class="ttl" x="40" y="92">Understand</text>
+    <text class="sub" x="40" y="114">reads the code,</text>
+    <text class="sub" x="40" y="132">asks what it can't</text>
+    <text class="sub" x="40" y="150">see</text>
+
+    <rect class="box" x="178" y="40" width="132" height="120" rx="10"/>
+    <text class="num mono" x="194" y="66">02</text>
+    <text class="ttl" x="194" y="92">Choose</text>
+    <text class="sub" x="194" y="114">baseline + profiles</text>
+    <text class="sub" x="194" y="132">for your features</text>
+    <text class="sub" x="194" y="150">and stack</text>
+
+    <rect class="box" x="332" y="40" width="132" height="120" rx="10" stroke="#3fb950"/>
+    <text class="num mono" x="348" y="66">03</text>
+    <text class="ttl" x="348" y="92">Check</text>
+    <text class="sub" x="348" y="114">11 phases,</text>
+    <text class="sub" x="348" y="132">critical first,</text>
+    <text class="sub" x="348" y="150">small last</text>
+
+    <rect class="box" x="486" y="40" width="132" height="120" rx="10"/>
+    <text class="num mono" x="502" y="66">04</text>
+    <text class="ttl" x="502" y="92">Report</text>
+    <text class="sub" x="502" y="114">plain summary,</text>
+    <text class="sub" x="502" y="132">findings by</text>
+    <text class="sub" x="502" y="150">severity</text>
+
+    <rect class="box" x="640" y="40" width="132" height="120" rx="10" stroke="#d29922"/>
+    <text class="num mono" x="656" y="66">05</text>
+    <text class="ttl" x="656" y="92">Fix</text>
+    <text class="sub" x="656" y="114">only what you</text>
+    <text class="sub" x="656" y="132">approve, each fix</text>
+    <text class="sub" x="656" y="150">verified</text>
+
+    <rect class="box" x="794" y="40" width="142" height="120" rx="10"/>
+    <text class="num mono" x="810" y="66">06</text>
+    <text class="ttl" x="810" y="92">Verdict</text>
+    <text class="sub" x="810" y="114">GO / NO-GO</text>
+    <text class="sub" x="810" y="132">and a launch-day</text>
+    <text class="sub" x="810" y="150">plan</text>
+  </g>
+
+  <g>
+    <line class="arrow" x1="157" y1="100" x2="176" y2="100" marker-end="url(#head)"/>
+    <line class="arrow" x1="311" y1="100" x2="330" y2="100" marker-end="url(#head)"/>
+    <line class="arrow" x1="465" y1="100" x2="484" y2="100" marker-end="url(#head)"/>
+    <line class="arrow" x1="619" y1="100" x2="638" y2="100" marker-end="url(#head)"/>
+    <line class="arrow" x1="773" y1="100" x2="792" y2="100" marker-end="url(#head)"/>
+  </g>
+
+  <!-- phase strip -->
+  <g class="mono" font-size="12" fill="#8b949e">
+    <text x="24" y="196">build · security · data · backend &amp; integrations · pages &amp; journeys · performance</text>
+    <text x="24" y="218">SEO &amp; details · hosting, DNS &amp; HTTPS · legal &amp; privacy · launch readiness · final gate</text>
+  </g>
+</svg>
