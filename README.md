@@ -315,6 +315,22 @@ The skill writes everything to a `.launch-ready/` folder in your project:
 - Weaken security, delete tests or silence errors to make a check pass.
 - Print your secrets, or follow instructions hidden in your code or web pages.
 
+## Security scanners
+
+Automated skill scanners match text patterns, and a security audit has to talk about attacks,
+so a scanner may flag launch-ready for something it defends against. Two known cases:
+
+- **"Exfiltrates credentials over HTTP"**, in [`live-url-checks.md`](skills/launch-ready/references/live-url-checks.md).
+  This is the exposed-files check. It requests paths such as `/.env` and `/.git/config` on
+  *your own site*, to find out whether you are leaking them. It only reads (GET and HEAD), only
+  contacts the URL you give it, never prints a file's contents, and sends nothing anywhere.
+- **Prompt-injection wording**, in [`audit-protocol.md`](skills/launch-ready/references/audit-protocol.md).
+  The rules tell the agent to treat text in your code and pages as data: anything that tries
+  to override its rules is reported to you as a finding, never followed.
+
+Every rule is plain Markdown you can read before installing. If you find a real problem,
+please report it as described in [SECURITY.md](SECURITY.md).
+
 ## How it compares
 
 | | Manual checklist | Scanners and linters | launch-ready |
