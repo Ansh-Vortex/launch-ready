@@ -50,7 +50,9 @@ else:
 if skill.count("\n") > 500:
     error(f"SKILL.md: {skill.count(chr(10))} lines; keep it under 500 and move detail to references/")
 
-md_files = sorted(p for p in ROOT.rglob("*.md") if ".git" not in p.parts and ".launch-ready" not in p.parts)
+# Generated or third-party folders (the website build, installed packages) are not part of the skill
+SKIP_DIRS = {".git", ".launch-ready", "node_modules", ".next", "out"}
+md_files = sorted(p for p in ROOT.rglob("*.md") if not SKIP_DIRS & set(p.parts))
 
 # Paths like references/... are relative to the skill folder, wherever they are mentioned
 
@@ -152,7 +154,7 @@ for f in md_files:
 
 # 7. JSON files parse
 for f in sorted(ROOT.rglob("*.json")):
-    if ".git" in f.parts:
+    if SKIP_DIRS & set(f.parts):
         continue
     try:
         json.loads(read(f))
