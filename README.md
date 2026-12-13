@@ -1,23 +1,16 @@
 <div align="center">
 
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="examples/assets/logo-dark.svg">
-  <img src="examples/assets/logo-light.svg" alt="launch-ready logo" width="88">
-</picture>
-
-<h1>launch-ready</h1>
+<img src="examples/assets/banner.webp" alt="launch-ready: a go or no-go before you ship. Runs in Claude Code, Codex, Cursor and Antigravity." width="100%">
 
 **A pre-launch audit that runs inside your coding agent.**<br>
-It reads your project, checks 761 things that should be right before you deploy,<br>
+It reads your project, checks 776 things that should be right before you deploy,<br>
 fixes what you approve, and tells you plainly whether it is safe to go live.
 
 <br>
 
 [![Validate](https://github.com/Ansh-Vortex/launch-ready/actions/workflows/validate.yml/badge.svg)](https://github.com/Ansh-Vortex/launch-ready/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.3.1-2ea44f.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.4.0-2ea44f.svg)](CHANGELOG.md)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-555.svg)](https://agentskills.io/specification)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757.svg)](#claude-code-plugin)
 
@@ -34,7 +27,7 @@ table has no access rules. An API returns anyone's data. Checkout trusts the pri
 browser sends. `robots.txt` still blocks the whole site from staging. Backups exist but were
 never restored. The favicon is still the framework's logo.
 
-Checklists catch some of this, but nobody reads 761 items before a Friday release, and
+Checklists catch some of this, but nobody reads 776 items before a Friday release, and
 scanners only see their own slice. **launch-ready** puts the whole checklist inside the agent
 you already use, so it can read your actual code, ask about what it can't see, and work
 through every check in order: critical first, small things last.
@@ -247,14 +240,14 @@ it exactly.
 |---|---:|---|
 | 1. Understand the project | 24 | Stack, features, critical journeys, sensitive data, trust boundaries |
 | 2. Build, tests and code | 71 | Clean build from the lockfile, vulnerable dependencies, fake features, silenced errors |
-| 3. Security | 98 | Every entry point reviewed for who can reach it, whose data it touches and where its inputs go; secrets, login, passwords, sessions, permissions, injection, SSRF, CSRF, headers, rate limits |
+| 3. Security | 105 | Every entry point reviewed for who can reach it, whose data it touches and where its inputs go; secrets, login, SSO, passwords, sessions, permissions, injection, SSRF, CSRF, headers, rate limits |
 | 4. Data and backups | 56 | Database exposure, roles and encryption, access rules tested per role, tested restores, migrations, file storage |
 | 5. Backend and integrations | 109 | APIs, business rules, jobs, payments, email, SMS, webhooks, AI features |
 | 6. Pages and journeys | 87 | Every button and form, error pages, mobile layouts, accessibility, browsers |
 | 7. Performance | 45 | Images, bundles, caching, Core Web Vitals, capacity |
 | 8. SEO and small details | 30 | Titles, robots, sitemap, favicon, social previews, placeholder text, broken links |
 | 9. Hosting, DNS and HTTPS | 59 | Environment config, certificates, redirects, CDN, servers, containers |
-| 10. Legal and privacy | 26 | Privacy policy, cookie consent, user rights, licensing |
+| 10. Legal and privacy | 34 | Privacy policy, cookie consent, user rights, licensing, India (DPDP Act, e-commerce rules, grievance officer, dark patterns) |
 | 11. Launch readiness | 106 | Error tracking, monitoring, rollback, CI/CD, staging, runbooks, costs |
 | 12. Final gate | 12 | The release decision |
 | Post-deploy | 7 | Live site, smoke tests, metrics against the approved release |

@@ -88,6 +88,10 @@ Applies when: the project has user accounts or any login.
 - [017.12] Prevent token leakage/replay; verify revocation and key rotation behavior.
 - [017.13] Password length: allow at least 64 characters, cap input length before hashing (e.g. 1,024 bytes) so huge passwords cannot exhaust the server, and handle bcrypt's 72-byte limit (reject longer input or pre-hash safely) so long passwords are not silently truncated. No composition rules or forced periodic rotation (NIST SP 800-63B).
 - [017.14] No seed, demo or test accounts, default passwords, master passwords or debug login routes in production. Password reset and verification links are built from a configured site URL, never from the request Host header.
+- [017.15] SAML single sign-on: a maintained library verifies the signature on the exact assertion the app reads, so a second unsigned or moved assertion cannot be slipped in (XML signature wrapping); unsigned, duplicated or comment-split values are rejected; issuer, audience, Recipient/Destination, NotBefore/NotOnOrAfter and InResponseTo are checked; assertion IDs cannot be replayed; IdP-initiated login is off unless needed.
+- [017.16] Identity from outside providers: accounts are matched and linked by the provider's stable subject (OIDC `sub`; Microsoft `oid` with `tid`), never by the email claim alone. An email is trusted for matching only when the provider marks it verified and is authoritative for it; multi-tenant Microsoft Entra apps can receive emails the user typed in (nOAuth).
+- [017.17] Lookalike identifiers: usernames, emails and handles are normalized the same way (e.g. Unicode NFKC plus case folding, applied once so a second pass changes nothing) at sign-up, login, password reset and every uniqueness check, so two names that look the same cannot become two accounts or let one take over the other's reset (Spotify's 2013 username takeover). Public handles reject or flag confusable characters where impersonation matters.
+- [017.18] No truncating hash over joined inputs: bcrypt (72-byte limit) or any truncating function never hashes a concatenation such as user ID + username + password, e.g. for a login cache key or token. A long username pushes the password out of the hashed part and any password matches (Okta's 2024 bypass with usernames of 52 or more characters). Hash each secret on its own and use HMAC or SHA-256 for keys.
 
 ## 018. Authorization and multi-tenancy
 
@@ -135,6 +139,7 @@ Applies when: always.
 - [016.16] SSRF: every server-side fetch of a user-supplied URL (webhooks, link previews, image or file import, PDF or screenshot rendering) blocks private, loopback, link-local and cloud metadata addresses (169.254.169.254, fd00:ec2::254), checks again after redirects and DNS resolution, and allows only expected schemes and ports.
 - [016.17] CSRF and cross-site requests: no state-changing GET requests; cookie-authenticated mutations use CSRF tokens, Origin checks or equivalent beyond SameSite alone; login CSRF considered; JSON endpoints reject cross-site simple requests (text/plain, form encodings); WebSocket connections check Origin (cross-site WebSocket hijacking).
 - [016.18] Excessive data exposure: API responses, server-rendered page data (page props, hydration payloads such as __NEXT_DATA__, GraphQL) and error messages never include password hashes, tokens, secrets, internal flags or other users' fields. Queries select only the columns the caller may see.
+- [016.19] GraphQL aliases and batching: rate limits, brute-force protection and OTP attempt counters count operations, not HTTP requests, so one request with hundreds of aliased login or verify mutations, or a batched array of operations, is limited the same as hundreds of requests. Aliases and operations per request are capped.
 
 ## 021. HTTP/browser security
 
@@ -161,6 +166,7 @@ Applies when: always.
 - [020.03] Secure key storage, lifecycle, rotation and revocation; avoid custom crypto.
 - [020.04] Encrypt sensitive data in transit and at rest according to risk/requirements; minimize retained secrets.
 - [020.05] Verify TLS certificates rather than disabling validation; review mutual TLS where applicable.
+- [020.06] Padding oracles: no unauthenticated CBC or ECB encryption of data a client can send back (encrypted cookies, tokens, URL parameters). Use authenticated encryption (AES-GCM, ChaCha20-Poly1305) from a vetted library; decryption and MAC failures return the same error, status code and timing.
 
 ## 023. Abuse prevention and fraud resistance
 
@@ -173,6 +179,7 @@ Applies when: the project has forms, accounts, public APIs or costly endpoints.
 - [023.05] Prevent duplicate processing and webhook replay; detect anomalies and abuse with privacy safeguards.
 - [023.06] Provide admin restrictions, abuse reports, audit trails and spending limits.
 - [023.07] Verify legitimate users are not unnecessarily blocked; handle rate-limit recovery and clear errors.
+- [023.08] Protocol-level denial of service: the layer that terminates client connections (CDN, load balancer, proxy or app server) runs a version patched for HTTP/2 Rapid Reset (CVE-2023-44487), limits concurrent streams and stream resets, and sets header size, header count, idle/read timeouts (slowloris) and body size limits.
 
 ## 024. File, content and browser isolation security
 

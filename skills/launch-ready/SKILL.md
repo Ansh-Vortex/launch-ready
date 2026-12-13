@@ -166,7 +166,7 @@ each applicable section is checked after them.
 
 | Feature detected | Checks |
 |---|---|
-| User accounts and login | 017.01-017.08, 017.13, 017.14, 018.01, 018.02, 018.05, 018.07, 018.08, 011.05, 021.06, 023.01, 052.06; with social login also 017.10, 081.06 |
+| User accounts and login | 017.01-017.08, 017.13, 017.14, 017.17, 017.18, 018.01, 018.02, 018.05, 018.07, 018.08, 011.05, 021.06, 023.01, 052.06; with social login also 017.10, 017.16, 081.06; with SAML single sign-on also 017.15 |
 | Backend, API or database | 016.17, 016.18, 022.01, 022.04, 027.03, 028.04, 028.05, 036.01, 036.05-036.09, 037.01, 037.05, 039.01, 039.04, 039.08 |
 | Payments or subscriptions | 076.01-076.09, 077.01-077.06, 082.01-082.03, 029.01, 096.03 |
 | Email or SMS | 079.01, 079.04, 079.07-079.09, 080.06 |
@@ -176,6 +176,7 @@ each applicable section is checked after them.
 | Public API for customers | 028.01-028.09, 082.06, 023.02 |
 | Replaces an existing site | 071.08, 112.06, 041.05, 122.05 |
 | Real users at launch | 112.07, 115.06, 081.06 |
+| Business or users in India | 123.01-123.08, 076.09, 080.06 |
 
 ## Stack packs
 

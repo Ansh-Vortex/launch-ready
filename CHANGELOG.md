@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.4.0 — 2026-12-13
+
+- 7 new security checks: SAML single sign-on, including XML signature wrapping (017.15);
+  matching accounts by the provider's stable ID instead of the email claim, as in nOAuth
+  (017.16); lookalike Unicode usernames and emails (017.17); bcrypt over joined inputs
+  such as username + password, as in Okta's 52-character username bypass (017.18);
+  GraphQL aliases and batching counted against rate limits (016.19); padding oracles
+  (020.06); and HTTP/2 Rapid Reset and other protocol-level denial of service (023.08).
+- A new India section in Phase 10 (123.01-123.08): triage of Indian law, business name and
+  address disclosures and the grievance officer under the Consumer Protection (E-Commerce)
+  Rules, DPDP Act notice, consent, children and retention, CERT-In log keeping and incident
+  reporting, the CCPA dark-pattern guidelines, and "No. 1" claims and fake reviews.
+- New add-on profile rows: SAML and social login checks for login projects, and an India
+  profile. 776 checks in total.
+
 ## 1.3.1 — 2026-12-09
 
 - The report's coverage section now summarizes the attack-surface review: how many entry
