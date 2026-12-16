@@ -4,7 +4,7 @@
      Updated at the end of every phase so any session can resume. -->
 
 - Run started: YYYY-MM-DD
-- Mode: full / quick / incremental / post-deploy
+- Mode: full / quick / incremental / post-deploy / recheck
 - Source revision: <git commit or "no git"> | Uncommitted changes: yes/no
 - Target URL(s): <staging / production / none>
 - Agent and model: <e.g. Claude Code, Codex, Antigravity>
@@ -31,11 +31,17 @@
 ## Check results
 
 One row per applicable check. NOT_APPLICABLE sections are listed once in `project.md`,
-not here. Evidence: the command, file:line or URL, kept short.
+not here. Evidence: the command, file:line or URL, kept short. Needs: filled for NOT_TESTED
+and BLOCKED rows only, in the forms listed in `audit-protocol.md`.
 
-| Check | Status | Evidence / reason | Finding |
-|---|---|---|---|
-| 119.01 | | | |
+| Check | Status | Evidence / reason | Needs | Finding |
+|---|---|---|---|---|
+| 119.01 | | | | |
+
+## Rechecks
+
+One line per recheck: date, revision, the checks rerun, what was supplied, and the verdict
+before and after. Or "none".
 
 ## Attack surface
 

@@ -10,7 +10,7 @@ fixes what you approve, and tells you plainly whether it is safe to go live.
 
 [![Validate](https://github.com/Ansh-Vortex/launch-ready/actions/workflows/validate.yml/badge.svg)](https://github.com/Ansh-Vortex/launch-ready/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.4.0-2ea44f.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.5.0-2ea44f.svg)](CHANGELOG.md)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-555.svg)](https://agentskills.io/specification)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757.svg)](#claude-code-plugin)
 
@@ -200,6 +200,7 @@ Is this site ready to launch?
 Run a quick pre-deploy check.
 Check what changed since the last audit.
 We just deployed to https://example.com, run the post-deploy checks.
+Recheck launch-ready with the staging URL https://staging.example.com
 Continue the launch-ready audit.
 ```
 
@@ -209,6 +210,12 @@ Continue the launch-ready audit.
 | `quick` | A faster pass | The same checks as full, settled with the quickest reliable evidence; slow deep tests are listed as not tested |
 | `incremental` | Later releases | What changed since the last run, the baseline and earlier failures |
 | `post-deploy` | Right after going live | Live-site checks and smoke tests |
+| `recheck` | Finishing a run that was missing something | Only the checks the last run could not do (no staging URL, no access, no answer), once you supply it; everything else is kept |
+
+A check that could not run is `NOT_TESTED`, never passed, and the verdict cannot be GO while
+a baseline check is untested. The report lists each one with what it needs, and gives one
+recheck line per missing input, such as
+`Recheck launch-ready with the staging URL https://staging.example.com`.
 
 ## How it works
 

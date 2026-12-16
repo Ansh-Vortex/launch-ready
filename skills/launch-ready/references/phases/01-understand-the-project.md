@@ -73,8 +73,8 @@ number the questions so the user can answer quickly.
 7. Which accounts do you control: domain registrar, DNS, hosting, database, payment provider,
    email provider? (so missing access is reported as a human action, not a failure)
 8. Which mode do you want: full audit (default), quick (every check that fits your project,
-   without the slow deep tests), incremental (only what changed since the last run) or
-   post-deploy (live site checks)?
+   without the slow deep tests), incremental (only what changed since the last run),
+   post-deploy (live site checks) or recheck (only the checks the last run could not do)?
 
 If the user cannot answer a question, continue: record the answer as unknown and mark the
 checks that depend on it NOT_TESTED with that reason. If the run is non-interactive (nobody

@@ -40,6 +40,7 @@ Ask which mode in the Phase 1 intake if the user did not say. Default: **full**.
 | quick | Phase 1 in full, then the same checks as full mode: every check that applies to this project. Faster because it settles each check with the quickest reliable evidence (see below), report, fixes after approval. |
 | incremental | Phase 1 (confirm `project.md`), then only checks affected by changes since the last run, plus the whole baseline and every previously failed check. |
 | post-deploy | `references/phases/post-deploy.md` and `references/live-url-checks.md` against the live URL. |
+| recheck | Only the checks the last run left NOT_TESTED or BLOCKED, once their missing input is available. Every other result is kept, then the verdict is decided again. |
 
 Which checks run is decided by the project, not the mode. Full and quick mode skip only
 checks that do not fit the project: a section whose "Applies when" is false, or a check whose
@@ -60,6 +61,26 @@ Incremental: read the revision recorded in the last `progress.md`, list changed 
 files touch (e.g. an API route touches 016, 018, 022, 028). With no git or no previous run,
 fall back to quick and say so.
 
+Recheck: finish the checks an earlier run could not do, without redoing the rest.
+1. Read `project.md` and the last `progress.md` and `report.md`; Phase 1 is not redone. With
+   no previous run, there is nothing to recheck: say so and offer a full or quick run.
+2. Pick the checks: by default every NOT_TESTED or BLOCKED check. If the user names check IDs
+   or a missing input ("the ones that needed the staging URL"), take only those.
+3. Compare the current revision with the one recorded. If any file changed since then, the
+   kept results are no longer evidence for this revision: say so and run incremental mode
+   plus the picked checks instead. Uncommitted changes count as changed, except inside
+   `.launch-ready/`.
+4. Get each check's missing input, recorded in its Needs column: the URL, the access, the
+   tool or the user's answer. A check whose input is still missing stays NOT_TESTED with the
+   same reason; never pass it to finish the run. A BLOCKED check runs only if the user
+   approves the action it needed in this run.
+5. Copy (do not move) the previous `progress.md` and `report.md` into
+   `.launch-ready/history/<date>/`. Load only the phase files that hold the picked checks,
+   plus `references/live-url-checks.md` when a URL was supplied, and run those checks.
+6. Update their rows in `progress.md`, add a line under Rechecks, and number new findings
+   after the last existing ID. Then continue from Step 12 (final gate), Step 13 (report),
+   Step 14 (fixes) and Step 15 as usual, and tell the user the verdict before and after.
+
 ## Workflow
 
 ### Step 0: Start or resume
@@ -68,7 +89,8 @@ fall back to quick and say so.
   done and continue from the first unfinished phase. Do not redo checks that already have a
   status unless the files they depend on changed.
 - If a previous run is finished, move its files into
-  `.launch-ready/history/<date>/` before starting a new run.
+  `.launch-ready/history/<date>/` before starting a new run. Recheck mode is the exception:
+  it copies them and builds on them (see Recheck above).
 - Tell the user, in one line, that you will create a `.launch-ready/` folder in the
   project for the profile, progress and report. Suggest adding everything in it except
   `project.md` to `.gitignore` (the report describes weaknesses); only edit `.gitignore` if
@@ -125,8 +147,9 @@ Rotating keys or locking down live systems is their action; explain exactly what
 ### Step 13: Report
 
 Write `.launch-ready/report.md` from `references/templates/report.md`: plain-language
-summary first, then the verdict, findings from CRITICAL to LOW, what could not be checked,
-and the human-actions list. Also write `.launch-ready/launch-plan.md` from
+summary first, then the verdict, findings from CRITICAL to LOW, what could not be checked
+(each with the input it needs, and one recheck line per missing input), and the
+human-actions list. Also write `.launch-ready/launch-plan.md` from
 `references/templates/launch-plan.md` if it was not written in Step 11.
 
 ### Step 14: Ask, then fix

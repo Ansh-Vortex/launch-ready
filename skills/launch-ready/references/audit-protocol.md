@@ -13,12 +13,16 @@ Every applicable check gets exactly one status:
 | FAIL | Checked with evidence and does not meet it. Creates a finding. |
 | FIXED_VERIFIED | Was FAIL, fixed in this run, and re-checked with evidence. |
 | NOT_APPLICABLE | Does not apply to this project. Needs a one-line reason. |
-| NOT_TESTED | Applies, but could not be checked (no access, no tool, no URL, no answer). Needs a reason. |
-| BLOCKED | Applies, but checking it would need an action that is not allowed or not approved. |
+| NOT_TESTED | Applies, but could not be checked (no access, no tool, no URL, no answer). Needs a reason and the missing input. |
+| BLOCKED | Applies, but checking it would need an action that is not allowed or not approved. Needs the action. |
 | ACCEPTED_RISK | FAIL that the user explicitly accepted, with a reason and an expiry date. |
 
 - Untested is never passed. Missing access is never proof of safety.
 - A tool that did not run, failed, or ran zero tests produces NOT_TESTED, not PASS.
+- Record what a NOT_TESTED or BLOCKED check needs in one of these forms, so a later recheck
+  can find every check waiting on the same thing: `staging URL`, `production URL`,
+  `access: <service>`, `tool: <name>`, `answer: <question>`, `full mode: <what>`,
+  `approval: <action>`.
 - A check that bundles several requirements is PASS only if all applicable parts pass; name
   the failing part in the note.
 

@@ -23,7 +23,7 @@ Last confirmed with the user: YYYY-MM-DD
 | Launch date | |
 | Hosting | |
 | Accounts the user controls (registrar, DNS, hosting, database, payments, email) | |
-| Preferred mode | full / quick / incremental / post-deploy |
+| Preferred mode | full / quick / incremental / post-deploy / recheck |
 
 ## Stack
 

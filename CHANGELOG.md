@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.0 — 2026-12-16
+
+- New recheck mode: reruns only the checks the last run left NOT_TESTED or BLOCKED, once
+  their missing input (a staging URL, access, a tool, an answer or an approval) is supplied.
+  Every other result is kept and the verdict is decided again. If the code changed since
+  the last run, it runs as an incremental audit instead, because the kept results no longer
+  describe the code.
+- Every NOT_TESTED or BLOCKED check now records what it needs in a fixed form (`staging URL`,
+  `access: <service>`, `answer: <question>` and so on), in a new Needs column in
+  `progress.md`.
+- The report's "Could not be checked" section groups those checks by missing input and
+  gives one recheck line for each, and the report header records every recheck with the
+  verdict before and after.
+
 ## 1.4.0 — 2026-12-13
 
 - 7 new security checks: SAML single sign-on, including XML signature wrapping (017.15);
